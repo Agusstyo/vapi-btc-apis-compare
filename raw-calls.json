@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Coinbase",
+    "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+    "status": 200,
+    "time": "2026-12-13T06:57:59Z",
+    "body": "{\"data\":{\"amount\":\"48342.015\",\"base\":\"BTC\",\"currency\":\"USD\"}}"
+  },
+  {
+    "name": "Kraken",
+    "url": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+    "status": 200,
+    "time": "2026-12-13T06:58:00Z",
+    "body": "{\"result\":{\"XXBTZUSD\":{\"a\":[\"48330.80000\",\"1\",\"1.000\"],\"b\":[\"48330.70000\",\"1\",\"1.000\"],\"c\":[\"48336.00000\",\"0.00075000\"],\"v\":[\"820.74426227\",\"2971.31460906\"],\"p\":[\"48245.69566\",\"47923.28196\"],\"t\":[26701,109148],\"l\":[\"47581.50000\",\"47358.80000\"],\"h\":[\"48700.00000\",\"48700.00000\"],\"o\":\"47602.70000\"}},\"error\":[]}"
+  },
+  {
+    "name": "CoinGecko",
+    "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+    "status": 200,
+    "time": "2026-12-13T06:58:01Z",
+    "body": "{\"bitcoin\":{\"usd\":48383}}"
+  }
+]
