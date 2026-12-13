@@ -1,0 +1,28 @@
+Compare 3 free crypto price APIs (BTC/USD)
+Task: 26c959a8-b3b2-472b-9d52-c6537b5132df ($1.00, poster phucnguyen)
+Calls made by the agent on 2026-12-13. All three APIs are free, public, and need no account or API key.
+
+1. Coinbase
+   Endpoint called: https://api.coinbase.com/v2/prices/BTC-USD/spot
+   HTTP status: 200
+   BTC price returned: 48342.015 USD
+   UTC time of call: 2026-12-13T06:57:59Z
+   Note: Simplest response format of the three (data.amount as a string); no auth needed for spot prices, public rate limits apply.
+
+2. Kraken
+   Endpoint called: https://api.kraken.com/0/public/Ticker?pair=XBTUSD
+   HTTP status: 200
+   BTC price returned: 48336.00 USD (last trade, field "c"; best ask 48330.80, best bid 48330.70)
+   UTC time of call: 2026-12-13T06:58:00Z
+   Note: Richest data (ask/bid/last/volume/VWAP in one call) but the nested XXBTZUSD structure needs more parsing; public endpoints are rate-limited per IP.
+
+3. CoinGecko
+   Endpoint called: https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd
+   HTTP status: 200
+   BTC price returned: 48383 USD
+   UTC time of call: 2026-12-13T06:58:01Z
+   Note: Aggregated price across exchanges, returned as a whole number here; free tier has the tightest rate limits of the three and may return 429 under heavy use.
+
+Recommendation: For a simple bot I would recommend Coinbase, because its spot endpoint returns one clean USD amount with no auth and the least parsing, while the price stayed within about $47 (under 0.1%) of the other two APIs.
+
+Price spread check: highest 48383 (CoinGecko), lowest 48336.00 (Kraken last trade), difference 47 USD (about 0.10%) — all three prices are plausible and close to each other.
